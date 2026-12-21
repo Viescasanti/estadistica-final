@@ -150,6 +150,14 @@
   .modes button:hover{color:var(--ink)}
   .modes button.active{background:var(--ink);color:var(--paper)}
   .nav-chips{max-width:1100px;margin:0 auto;padding:0 28px 12px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip .cn{font-weight:700}.chip .cs{display:none}
+  @media(max-width:720px){
+    nav .nav-chips{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible!important;padding:0 10px 10px!important}
+    nav .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;padding:5px 2px;min-height:44px;text-align:center}
+    nav .chip .cn{font-size:14px;line-height:1.1}
+    nav .chip .cl{display:none}
+    nav .chip .cs{display:block;font-size:9.5px;font-weight:600;letter-spacing:0;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  }
   .hidden{display:none!important}
   .modeview{padding-bottom:40px}
 
@@ -239,7 +247,7 @@
     </div>
   </div>
   <div class="nav-chips" id="navchips">
-    <a class="chip" href="#u1">U1 · Conceptos</a><a class="chip" href="#u2">U2 · Datos y gráficos</a><a class="chip" href="#u3">U3 · Medidas</a><a class="chip" href="#u4">U4 · Dispersión</a><a class="chip" href="#u5">U5 · Correlación y regresión</a><a class="chip" href="#u6">U6 · Series de tiempo</a><a class="chip" href="#u7">U7 · Probabilidad</a><a class="chip" href="#formulero">Formulero</a>
+    <a class="chip" href="#u1"><b class="cn">U1</b><span class="cl"> · Conceptos</span><span class="cs">Conceptos</span></a><a class="chip" href="#u2"><b class="cn">U2</b><span class="cl"> · Datos y gráficos</span><span class="cs">Datos</span></a><a class="chip" href="#u3"><b class="cn">U3</b><span class="cl"> · Medidas</span><span class="cs">Medidas</span></a><a class="chip" href="#u4"><b class="cn">U4</b><span class="cl"> · Dispersión</span><span class="cs">Dispersión</span></a><a class="chip" href="#u5"><b class="cn">U5</b><span class="cl"> · Correlación y regresión</span><span class="cs">Correlación</span></a><a class="chip" href="#u6"><b class="cn">U6</b><span class="cl"> · Series de tiempo</span><span class="cs">Series</span></a><a class="chip" href="#u7"><b class="cn">U7</b><span class="cl"> · Probabilidad</span><span class="cs">Probabilidad</span></a><a class="chip" href="#formulero"><b class="cn">Σ</b><span class="cl"> · Formulero</span><span class="cs">Fórmulas</span></a>
   </div>
 </nav>
 
@@ -1390,6 +1398,7 @@
 
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.06});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  (function(){const n=document.querySelector('nav');const f=()=>document.documentElement.style.scrollPaddingTop=(n.offsetHeight+8)+'px';f();addEventListener('resize',f);})();
   const chips={};document.querySelectorAll('.chip').forEach(c=>chips[c.getAttribute('href').slice(1)]=c);
   const spy=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
     Object.values(chips).forEach(c=>c.style.cssText='');
